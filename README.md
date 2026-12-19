@@ -29,7 +29,12 @@ La IA se usa **únicamente** para leer capturas de resultados y libros contables
 6. Lo que escribas en «Intervenir» también cuenta: «gracias», «un bono», «última oferta», «cláusula», «otras ofertas», «un año más»…
 
 ## Graduados de Fórmula Mega (prioridad de academia)
-Un piloto de Mega con 40 puntos (Súper Licencia) que viene de la academia de una escudería (Red Bull, Mercedes, Williams o APX GP) lo ficha **automáticamente** su jefe al pasar la semana (desde la R4), siempre que tenga un asiento por cubrir. Se firman 2 años con el sueldo sugerido y ocupa el lugar del piloto que el jefe ya quería reemplazar. Si la academia no tiene asiento libre, o el piloto es de una cantera independiente, sigue disponible con el botón manual de «Graduados». Un fichaje automático se puede deshacer con *Anular fichaje*.
+**Todos** los pilotos de Mega con 40 puntos (Súper Licencia) pueden fichar por **cualquier** equipo de Ultra que tenga un asiento por cubrir (tasa de 25.000 € por punto).
+
+- **Academia = prioridad, no exclusividad.** Un piloto de la academia de Red Bull, Mercedes, Williams o APX GP lo ficha **automáticamente** su jefe al pasar la semana (desde la R4), pero solo si su equipo lo requiere (un titular con mala temporada o uno claramente mejor disponible) y si el graduado no es peor que el piloto al que sustituye. Se firman 2 años con el sueldo sugerido.
+- **Otros equipos también pueden ficharlo** con el botón manual de «Graduados». Si lo hace una escudería distinta a la de su academia, el piloto **sale de su academia** (queda indicado en el fichaje y en las Actas).
+- Los pilotos de canteras independientes siguen disponibles para cualquier equipo.
+- Un fichaje se puede deshacer con *Anular fichaje*.
 
 ## Ampliar los textos
 Abre `js/dialogos.js`. Cada línea puede llevar condición: `"sobreCoche|Sacas {pos} puestos más de lo que da el coche."`. Las banderas y variables disponibles están listadas al inicio del archivo.
