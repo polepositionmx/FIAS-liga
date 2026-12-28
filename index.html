@@ -97,7 +97,9 @@ const avg=i=>{const r=S.d[i].r;return r.reduce((a,x)=>a+(x||24),0)/r.length};
 const inc=i=>S.d[i].r.reduce((a,x)=>a+(x?PAY[x-1]:2),0)/S.d[i].r.length;
 const best=i=>Math.min(...S.d[i].r.map(x=>x||99)),standing=i=>1+S.d.filter(d=>d.pts>S.d[i].pts).length;
 /* Calibración: 6 = cumple lo esperado (Caso B). Eficiencia: posición media (OUT cuenta 24). Coche: +0,4 por puesto sobre lo que da el coche. Economía: premio menos sueldo por carrera. Hitos: mejor resultado o puesto en el campeonato */
-function parts(i){const d=S.d[i],b=best(i),st=standing(i);return[cl(10*(24.5-avg(i))/23.5+Math.max(-2,Math.min(2,gain(i)/3))),cl(6+((avgG(i)==null?over(i):over(i)*.5+qOver(i)*.5)+(S.mo&&S.mo[i]||0))*.6),cl(6+(inc(i)-d.s)/3.5),Math.max(b==1?10:b<=3?7.5:b<=5?6:b<=10?4:0,st<=3?8:st<=6?6.5:st<=10?5:0,Object.values(S.pf||{}).some(p=>p[0]==i)?7:0,Object.values(S.pf||{}).some(p=>p[1]==i)?5:0)]}
+/* Frente al coche: por encima de lo esperado, hacer pleno (ganar saliendo primero) siempre llega a 10; por debajo, cada puesto resta 0,3 */
+const carPts=(i,o)=>6+o*(o<0?.3:Math.max(.6,4/Math.max(.5,expected(S.d[i].t)-1)));
+function parts(i){const d=S.d[i],b=best(i),st=standing(i);return[cl(10*(24.5-avg(i))/23.5+Math.max(-2,Math.min(2,gain(i)/3))),cl(carPts(i,(avgG(i)==null?over(i):over(i)*.5+qOver(i)*.5)+(S.mo&&S.mo[i]||0))),cl(6+(inc(i)-d.s)/3.5),Math.max(b==1?10:b<=3?7.5:b<=5?6:b<=10?4:0,st<=3?8:st<=6?6.5:st<=10?5:0,Object.values(S.pf||{}).some(p=>p[0]==i)?7:0,Object.values(S.pf||{}).some(p=>p[1]==i)?5:0)]}
 const ecm=i=>{const x=parts(i);return cl(.4*x[0]+.3*x[1]+.2*x[2]+.1*x[3])};
 const teamPts=t=>S.d.reduce((a,d)=>a+(d.t==t?d.pts:0),0);
 const rank=t=>1+TM.filter((_,j)=>teamPts(j)>teamPts(t)).length;
