@@ -1,10 +1,18 @@
 /* FIAS · Respaldo de la sesión (exportar / importar JSON).
    Script clásico: se carga con <script src="js/respaldo.js" data-ext="respaldo"> después del script principal. */
 /* ===== Archivos externos: se recuerdan para que 💾 Copia .html pueda volver a juntarlos ===== */
-(()=>{window.__EXT=[];const all=[...document.querySelectorAll("script[data-ext]")];
- all.forEach(s=>{const n=s.getAttribute("data-ext");if(!s.src){window.__EXT.push({n,t:s.textContent});return}
-  try{fetch(s.src).then(r=>r.ok?r.text():null).then(t=>{if(t)window.__EXT.push({n,t})}).catch(()=>{})}catch(e){}});
- window.EXTS=()=>window.__EXT.map(x=>'<script data-ext="'+x.n+'">'+x.t.replace(/<\/script/gi,"<\\/script")+"<\/script>").join("\n")})();
+(() => {
+  const leer = (el, url) => {
+    const x = { n: el.getAttribute("data-ext"), t: url ? null : el.textContent };
+    if (url) try { fetch(url).then((r) => (r.ok ? r.text() : null)).then((t) => (x.t = t)).catch(() => {}); } catch (e) {}
+    return x;
+  };
+  const js = [...document.querySelectorAll("script[data-ext]")].map((s) => leer(s, s.src));
+  const css = [...document.querySelectorAll("link[data-ext], style[data-ext]")].map((l) => leer(l, l.href));
+  window.COPIA_LISTA = () => [...js, ...css].every((x) => x.t != null);
+  window.EXTS = () => js.map((x) => '<script data-ext="' + x.n + '">' + x.t.replace(/<\/script/gi, "<\\/script") + "<\/script>").join("\n");
+  window.EXTCSS = () => css.map((x) => '<style data-ext="' + x.n + '">' + x.t + "</style>").join("");
+})();
 /* ===== Respaldo JSON: exportar e importar toda la sesión ===== */
 (()=>{const KS=["fu_t8_estado","fu_t8_motores","t8sim2","t8presets"],E=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");let msg="",ask=0;
 const st=()=>document.querySelector("#st");

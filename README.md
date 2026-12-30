@@ -1,9 +1,9 @@
 # FIAS · Contratos y mercado (Ultra, Mega y Super)
 
-Página web estática. Se publica con GitHub Pages: sube **todo el contenido de esta carpeta** (incluida `js/`) a la raíz del repositorio.
+Página web estática. Se publica con GitHub Pages: sube **todo el contenido de esta carpeta** (con todas sus subcarpetas) a la raíz del repositorio.
 
 ## Estructura
-- `index.html` — la aplicación (pantallas, calendario, contratos, mercado).
+- `index.html` — estructura de la aplicación (ver el mapa de abajo).
 - `js/dialogos.js` — **textos** de las reuniones: frases por situación, personalidad del jefe y del piloto. Solo texto, fácil de ampliar.
 - `js/reuniones.js` — **motor de reuniones y decisiones**: negociación, ofertas, renovaciones, retención, ultimátums, quejas… Todo por código, sin IA.
 - `js/respaldo.js` — respaldo de la sesión (exportar e importar JSON).
@@ -38,3 +38,22 @@ La IA se usa **únicamente** para leer capturas de resultados y libros contables
 
 ## Ampliar los textos
 Abre `js/dialogos.js`. Cada línea puede llevar condición: `"sobreCoche|Sacas {pos} puestos más de lo que da el coche."`. Las banderas y variables disponibles están listadas al inicio del archivo.
+
+## Mapa de archivos (dónde tocar cada cosa)
+- `index.html` — solo la estructura; carga lo demás en orden (**no cambies el orden**).
+- `css/estilos.css` — estilos. `css/fuentes.css` — fuentes.
+- `datos/partida.js` — partida incluida con la página. `img/` — logos.
+- `js/contratos.js` — equipos, pilotos, contratos y negociación.
+- `js/ecm-y-guardado.js` — ECM, guardado y copia .html.
+- `js/mercado-y-economia.js` — representantes, contabilidad y liquidaciones.
+- `js/inicio-e-informe.js` — inicio, cambios sin fijar, evolución e informe.
+- `js/lineup-ultra.js` — line-up de Ultra.
+- `js/categorias-datos.js`, `categorias-lineups.js`, `categorias-vistas.js` — Mega y Super (ascensos, line-ups, rumores, pantallas).
+- `js/graduados.js` — Mega → Ultra.
+- `js/carreras-y-vistas.js`, `resultados.js`, `eventos.js` — pantallas principales, carga de resultados y botones.
+- `js/prensa-y-reuniones.js`, `reuniones.js`, `dialogos.js` — prensa y reuniones.
+- `js/comisarios-fias.js`, `motores.js`, `ia-gemini.js`, `respaldo.js`.
+- `js/arranque.js` — inicio de la app.
+- `simulador/` — simulador de motores y aerodinámica.
+
+La **💾 Copia .html** funciona en la página publicada; abriendo con doble clic usa el respaldo de la sesión.
