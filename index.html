@@ -596,7 +596,7 @@ const yr=k=>CS(k).yr||+CT[k].t.slice(1),done=k=>R(k).filter(Boolean).length>=CT[
 function plan(){const out=[],seats={},mk={};
  for(const k of["super","mega"]){const E2=ecmAll(k);mk[k]=E2.map(p=>({...p,next:p.a+1,e:p.e??6,sin:p.e==null}));seats[k]=Array(CT[k].teams.length*2).fill(null)}
  const stay=(k,p,why)=>seats[k][p.i]={...p,why},bye=(k,p,why)=>out.push({k,n:p.n,t:p.t,why});
- const grads=new Set([...(S.grad||[]).filter(g=>!g.old).map(g=>g.n),...Object.values(window.gFill()).flat().map(x=>x.i)]),up=[];
+ const grads=new Set((S.grad||[]).filter(g=>!g.old).map(g=>g.n)),up=[];
  mk.mega.forEach(p=>{if(grads.has(p.i))bye("mega",p,"sube a Fórmula Ultra");else if(p.next>=27)bye("mega",p,`${p.next} años: demasiado mayor para Mega`);else if(p.e<5.5&&p.next>=23)bye("mega",p,`ECM ${p.e.toFixed(1)} con ${p.next} años`);else if(p.e<3.5)bye("mega",p,`ECM ${p.e.toFixed(1)}`);else stay("mega",p,p.e<5.5?"Se queda a prueba":"Se queda")});
  mk.super.forEach(p=>{if(p.ok&&p.e>=5.5)up.push(p);else keep(p)});
  function keep(p,extra=""){if(p.next>=19)bye("super",p,extra+`${p.next} años: demasiado mayor para Super`);else if(p.e<5.5&&p.next>=18)bye("super",p,extra+`ECM ${p.e.toFixed(1)} con ${p.next} años`);else stay("super",p,extra+(p.e<5.5?"Se queda a prueba":"Se queda"))}
