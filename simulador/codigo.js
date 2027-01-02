@@ -1309,7 +1309,7 @@ const SIM_CODIGO = [
         if (d.pv) {
           const p = o.teams.find((x) => x.name === d.pv),
             c = o.teams.find((x) => x.name === d.n);
-          c.provider = p.id;
+          c.provider = p.id;p.cash = +(p.cash + R.cn).toFixed(2);
           c.ballast = +Math.min(R.b0, p.ballast + R.hd).toFixed(2);
         }
       });
