@@ -2,7 +2,7 @@ function cat_draw() {
   const C = CT[cat_K],
     el = $c(),
     done = R(cat_K).filter(Boolean).length;
-  let h = `<div class="row"><h2>${C.n} · T${yr(cat_K)}</h2><span class="m">${C.teams.length} equipos · ${C.teams.length * 2} pilotos · ${C.gp.length} carreras · ${done} jugada(s)</span></div><div class="row">${[
+  let h = `<div class="row"><img class="slogo cat" src="${SERIES_LOGO[cat_K]}" alt="${C.n}"><h2>T${yr(cat_K)}</h2><span class="m">${C.teams.length} equipos · ${C.teams.length * 2} pilotos · ${C.gp.length} carreras · ${done} jugada(s)</span></div><div class="row">${[
     ["camp", "Campeonato"],
     ["eq", "Equipos"],
     ["ecm", "ECM y graduación"],
